@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this software or proof package, please cite it as below."
+title: "Improved 5-Chord Lower Bound on the Price of Stability in Undirected Shapley Network Design Games"
+version: "v1.0.0"
+date-released: "2026-12-30"
+license: "Apache-2.0"
+authors:
+  - family-names: "Sonntag"
+    given-names: "Sebastian"
+    affiliation: "Tampere University"
+keywords:
+  - "Price of Stability"
+  - "Shapley network design"
+  - "network design games"
+  - "exact rational certificate"
+  - "overlapping-chord gadget"
+references:
+  - type: article
+    title: "The Price of Stability for Network Design with Fair Cost Allocation"
+    authors:
+      - family-names: "Anshelevich"
+        given-names: "Elliot"
+      - family-names: "Dasgupta"
+        given-names: "Anirban"
+      - family-names: "Kleinberg"
+        given-names: "Jon"
+      - family-names: "Tardos"
+        given-names: "Eva"
+      - family-names: "Wexler"
+        given-names: "Tom"
+      - family-names: "Roughgarden"
+        given-names: "Tim"
+    journal: "SIAM Journal on Computing"
+    volume: 38
+    issue: 4
+    start: 1602
+    end: 1623
+    year: 2008
+    doi: "10.1137/070680096"
+  - type: article
+    title: "Random Group Rerouting in Network-Design Games"
+    authors:
+      - family-names: "Mamageishvili"
+        given-names: "Akaki"
+    year: 2026
+    identifiers:
+      - type: other
+        value: "arXiv:2612.09624"
+        description: "arXiv preprint identifier"
