@@ -11,7 +11,7 @@
   "access_right": "open",
   "license": "Apache-2.0",
   "publication_date": "2026-12-30",
-  "version": "v1.0.0",
+  "version": "v1.1.0",
   "keywords": [
     "Price of Stability",
     "Shapley network design",
@@ -29,6 +29,11 @@
       "identifier": "10.1137/070680096",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://github.com/tomato414941/truth-mines",
+      "relation": "references",
+      "scheme": "url"
     }
   ]
 }
