@@ -4,37 +4,36 @@ Date: 30 December 2026
 
 ## 1. Summary of Findings
 
-We searched over 4-chord, 5-chord, and 6-chord overlapping-chord gadgets (including all 4 non-isomorphic connected strictly interlaced pairings for p = 4, m = 7; all 10 for p = 5, m = 9; the 6-chord alternating-coverage analogue for p = 6, m = 11; nested variants; and higher unconditional external load thresholds H). We found and exactly certified a 5-chord gadget on 10 vertices with 9 floor edges and 5 overlapping chords that raises the lower bound on the constant Price of Stability (PoS) in undirected Shapley network design games from 9,005,268,423 / 3,817,609,580 = 2.358876211485... to 8,220,618,327 / 3,430,544,777 = 2.396301130396235...
+We searched over 4-chord, 5-chord, and 6-chord overlapping-chord gadgets (including all 4 non-isomorphic connected strictly interlaced pairings for p = 4, m = 7; all 10 for p = 5, m = 9; the 6-chord alternating-coverage analogue for p = 6, m = 11; nested variants; and higher unconditional external load thresholds H). We found and exactly certified a 5-chord gadget on 10 vertices with 9 floor edges and 5 overlapping chords that raises the lower bound on the constant Price of Stability (PoS) in undirected Shapley network design games to 8,220,618,327 / 3,430,544,777 = 2.396301130396235...
 
 Key exact results for the certified gadget m = 9, p = 5, chords = (0,3), (1,5), (2,7), (4,8), (6,9), H = 3, k = 6:
 
 - Asymptotic lower bound (exact rational boundary vector x_0, alpha_0, zero-float Python Fraction check):
   sup_G PoS(G) >= 8,220,618,327 / 3,430,544,777 = 2.396301130396235...
 - Asymptotic lower bound at strict interior witness x_1, alpha_1 (denominator D_1 = 10,000, k = 6):
-  PoS(x_1, alpha_1) = 18,061 / 7,552 = 2.391551906780...
+  PoS(x_1, alpha_1) >= 18,061 / 7,552 = 2.391551906780...
 - Finite-depth strict-interior lower bound at epsilon = 1, depth t = 3, series parameter k = 6:
-  PoS(G(3, 1)) >= 9,262,256,431 / 3,906,250,000 = 2.371137646336 (exceeds 9,005,268,423 / 3,817,609,580, 39,745,444 / 17,025,863, 7 / 3, and 348 / 155)
+  PoS(G(3, 1)) >= 9,262,256,431 / 3,906,250,000 = 2.371137646336 (exceeds 39,745,444 / 17,025,863, 7 / 3, and 348 / 155)
 - Finite-depth strict-interior lower bound at epsilon = 1, depth t = 5, series parameter k = 6:
   PoS(G(5, 1)) >= 3,647,351,899,074,529 / 1,525,878,906,250,000 = 2.390328540577... (exceeds 2.39)
 
 Comparison against prior lower bounds:
 
 - Bilo, Caragiannis, Fanelli, and Monaco (2010/2013, peer-reviewed record): 348 / 155 = 2.245161290323... (gain: +0.1511398401)
-- Tanaka (hexagon:2612.03959v1, Dec 2026) and TruthMines Lean 4 finite game (posGame 8 1): > 7 / 3 = 2.333333333333... (gain: +0.0629677971)
-- Tanaka (hexagon:2612.03959v1, Dec 2026) and TruthMines Lean 4 asymptotic supremum: 39,745,444 / 17,025,863 = 2.334415823738... (gain: +0.0618853067)
-- Prior 4-chord (3, 4, 4, 3) gadget: 9,005,268,423 / 3,817,609,580 = 2.358876211485... (gain: +0.0374249189)
+- TruthMines (tomato414941, unrefereed, Lean 4) finite game (posGame 8 1): > 7/3 (gain: +0.0629677971)
+- TruthMines (tomato414941, unrefereed, Lean 4) supremum bound: 39,745,444 / 17,025,863 = 2.334415823738... (gain: +0.0618853067)
 
-Formalization status: all gadget inequalities (all 391 pairwise-proper chord profiles at h = 0, all 1,572 (profile, ext, h) triples for h in {1, 2}, all 786 unconditional (profile, ext) pairs at h = 3, plus the exact p = 5, k = 6 chord-confinement inequality y_r / (6 * alpha) < 5 / 30 = 1 / 6 at both x_0 and x_1) are exhaustively checked in `certify_34543.py` with exact `fractions.Fraction` arithmetic and zero floating-point operations inside the verification function. No Lean 4 Mathlib build is included in this repository; the proof structure from `TruthMines/Results/ShapleyNetworkDesignPoS` (commit `1ff5b838c9bf` of `github.com/tomato414941/truth-mines`) transfers cleanly with audited adjustments documented in `GATE.md`.
+Formalization status (corrected 30 December 2026): the lower bounds are proved in Lean 4 with Mathlib in `Anshelevich.lean` (see `STATEMENT.md`), adapted from TruthMines by tomato414941 (github.com/tomato414941/truth-mines, commit 1ff5b838c9bf, MIT licence, `LICENSE-truth-mines`). The gadget inequalities are also checked in Python by `certify_34543.py` with exact fractions. Only lower bounds (>=) are proved, not exact PoS values.
 
 ## 2. Structural Discovery: The Alternating (2, 3, 2, 3, ...) Coverage Family
 
 All top-performing distinct-endpoint strictly interlaced gadgets share an alternating floor-edge chord coverage pattern:
 
-- p = 2, m = 3: (0,2), (1,3), lengths (2, 2), coverage (1, 2, 1), asymptotic PoS = 348 / 155 = 2.2451612903...
-- p = 4, m = 7: (0,3), (1,5), (2,6), (4,7), lengths (3, 4, 4, 3), coverage (1, 2, 3, 2, 3, 2, 1), asymptotic PoS = 9,005,268,423 / 3,817,609,580 = 2.3588762115... (H = 3)
-- p = 5, m = 9: (0,3), (1,5), (2,7), (4,8), (6,9), lengths (3, 4, 5, 4, 3), coverage (1, 2, 3, 2, 3, 2, 3, 2, 1), asymptotic PoS = 8,220,618,327 / 3,430,544,777 = 2.3963011304... (H = 3)
+- p = 2, m = 3: (0,2), (1,3), lengths (2, 2), coverage (1, 2, 1), asymptotic PoS >= 348 / 155 = 2.2451612903...
+- p = 4, m = 7: (0,3), (1,5), (2,6), (4,7), lengths (3, 4, 4, 3), coverage (1, 2, 3, 2, 3, 2, 1) (no certificate is published for this gadget)
+- p = 5, m = 9: (0,3), (1,5), (2,7), (4,8), (6,9), lengths (3, 4, 5, 4, 3), coverage (1, 2, 3, 2, 3, 2, 3, 2, 1), asymptotic PoS >= 8,220,618,327 / 3,430,544,777 = 2.3963011304... (H = 3)
 
-By contrast, the uniform-length p = 4 gadget (0,4), (1,5), (2,6), (3,7) in `TruthMines/Results/ShapleyNetworkDesignPoS` has coverage (1, 2, 3, 4, 3, 2, 1) and asymptotic PoS = 39,745,444 / 17,025,863 = 2.3344158237..., and the uniform-length p = 5 gadget (0,5), (1,6), (2,7), (3,8), (4,9) reached only 2.3559522014 in our exploratory sweep.
+By contrast, the uniform-length p = 4 gadget (0,4), (1,5), (2,6), (3,7) in `TruthMines/Results/ShapleyNetworkDesignPoS` has coverage (1, 2, 3, 4, 3, 2, 1) and asymptotic PoS >= 39,745,444 / 17,025,863 = 2.3344158237..., and the uniform-length p = 5 gadget (0,5), (1,6), (2,7), (3,8), (4,9) reached only 2.3559522014 in our exploratory sweep.
 
 In the winning p = 5 gadget (3, 4, 5, 4, 3), the graph H has 10 vertices V(H) = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9} and 14 macro-edges:
 
@@ -50,7 +49,7 @@ All 10 vertices appear exactly once as a chord endpoint, with strictly interlace
 
 ## 3. Exact Rational Certificate for (3, 4, 5, 4, 3), H = 3
 
-### 3.1 Exact LP-Optimal Boundary Vector (x_0, alpha_0)
+### 3.1 Boundary Vector (x_0, alpha_0)
 
 Common denominator: D_0 = 4,545,338,014.
 
@@ -83,9 +82,11 @@ Reduced floor, chord, and attenuation fractions:
 - alpha_0 = 1114793237 / 4545338014
 
 Exact asymptotic ratio:
-  PoS(x_0, alpha_0) = (1 + W_0) / (1 - alpha_0) = 8,220,618,327 / 3,430,544,777 = 2.396301130396235...
+  (1 + W_0) / (1 - alpha_0) = 8,220,618,327 / 3,430,544,777 = 2.396301130396235...
 
-All 14 edge weights and alpha_0 are strictly positive (minimum floor weight is approximately 0.086137; minimum chord weight is approximately 0.138668). On the 15-variable Charnes-Cooper LP, 22 constraints are identically tight (2 at h = 0 and 20 at h = 1..3), spanning full rank 15 together with sum(x_0) = 1. Minimum slack across all constraints is identically 0 / 1. An exact 14-multiplier nonnegative rational Farkas dual certificate verifies LP optimality of 8,220,618,327 / 3,430,544,777 for the active witness choices (see `GATE.md`).
+No game is built at this boundary point (epsilon = 0); the number is the limit, as epsilon -> 0, of the lower bounds at the interior points.
+
+All 14 edge weights and alpha_0 are strictly positive (minimum floor weight is approximately 0.086137; minimum chord weight is approximately 0.138668). On the 15-variable Charnes-Cooper LP, 22 constraints are identically tight (2 at h = 0 and 20 at h = 1..3), spanning full rank 15 together with sum(x_0) = 1. Minimum slack across all constraints is identically 0 / 1.
 
 ### 3.2 Strict Interior Rational Witness (x_1, alpha_1)
 
@@ -120,14 +121,14 @@ Reduced fractions:
 - alpha_1 = 153 / 625
 
 Exact asymptotic ratio at epsilon = 1:
-  PoS(x_1, alpha_1) = 18,061 / 7,552 = 2.391551906780...
+  PoS(x_1, alpha_1) >= 18,061 / 7,552 = 2.391551906780...
 
 ### 3.3 Finite-Depth Lower Bounds at epsilon = 1 (x_1, alpha_1, k = 6)
 
 Exact rational evaluations of alpha_1^t + (1 + W_1) * (1 - alpha_1^t) / (1 - alpha_1):
 - t = 1: 20,509 / 10,000 = 2.050900000000
 - t = 2: 7,213,001 / 3,125,000 = 2.308160320000 (exceeds 348 / 155 = 2.245161290323)
-- t = 3: 9,262,256,431 / 3,906,250,000 = 2.371137646336 (exceeds 348 / 155, 7 / 3, 39,745,444 / 17,025,863, and 9,005,268,423 / 3,817,609,580)
+- t = 3: 9,262,256,431 / 3,906,250,000 = 2.371137646336 (exceeds 348 / 155, 7 / 3, 39,745,444 / 17,025,863)
 - t = 4: 1,456,637,265,517 / 610,351,562,500 = 2.386554495823
 - t = 5: 3,647,351,899,074,529 / 1,525,878,906,250,000 = 2.390328540577 (exceeds 2.39)
 - t = 6: 2.391252426733
@@ -190,4 +191,3 @@ Selected exploratory results:
 ## 6. Open Follow-Ups
 
 - Deeper global optimization (e.g., simulated annealing or branch-and-bound on witness choices) on p = 6, m = 11, (0,3),(1,5),(2,7),(4,9),(6,10),(8,11) and its H = 4, 5 relaxations to test whether the alternating (2, 3, 2, 3, ...) family surpasses 2.40 at p = 6.
-- Porting the exact (3, 4, 5, 4, 3), H = 3 rational certificate (`certify_34543.py`) into `TruthMines/Results/ShapleyNetworkDesignPoS` for Lean 4 kernel checking (using `2520 = lcm(1, ..., 9)` in `pathScaledSum`, the 5-class `Fin 8 -> Fin 5` mapping in `decodeChordIdx`, and `y_r < alpha` in `chord_confined_step`).

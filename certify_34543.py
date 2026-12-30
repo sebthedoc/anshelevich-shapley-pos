@@ -180,7 +180,7 @@ def main():
     assert len(profs) == 391
     assert len(ext_pairs) == 786
 
-    # Exact LP-optimal boundary vector (x_0, alpha_0), common denominator D_0 = 4,545,338,014
+    # Exact boundary vector (x_0, alpha_0), common denominator D_0 = 4,545,338,014
     w0_exact = [
         Fraction(195760395, 2272669007),
         Fraction(270034704, 2272669007),
@@ -239,14 +239,14 @@ def main():
     print(f"  alpha num  = {int(a0_exact * D0)}")
     print(f"  W0 = {W0} = {float(W0):.12f}")
     print(f"  a0 = {a0_exact} = {float(a0_exact):.12f}")
-    print(f"  Asymptotic PoS(x0, a0) = {pos0} = {float(pos0):.15f}")
+    print(f"  Boundary limit of lower bounds (1+W0)/(1-a0) = {pos0} = {float(pos0):.15f}")
     print(f"Interior D1 = {D1}")
     print(f"  floor nums = {floor1_nums} (sum={sum(floor1_nums)})")
     print(f"  chord nums = {chord1_nums} (sum={sum(chord1_nums)})")
     print(f"  alpha num  = {a1_num}")
     print(f"  W1 = {W1} = {float(W1):.12f}")
     print(f"  a1 = {a1_exact} = {float(a1_exact):.12f}")
-    print(f"  Asymptotic PoS(x1, a1) = {pos1} = {float(pos1):.12f}")
+    print(f"  Asymptotic lower bound on PoS at (x1, a1) = {pos1} = {float(pos1):.12f}")
 
     print("\nSimultaneous zero-float verification (exact Fractions):")
     print(f"  h=0: {h0d} direct + {h0v} non-direct = {h0d + h0v}/{len(profs)} (min_s0={min_h0_s0}, min_s1={min_h0_s1})")
@@ -262,7 +262,6 @@ def main():
             print(f"    r={r}: {rat} = {float(rat):.6f}")
 
     print("\nExact finite-depth lower bounds at epsilon=1 (x1, a1, k=6):")
-    prev_4chord = Fraction(9005268423, 3817609580)
     tm_rec = Fraction(39745444, 17025863)
     bcfm_rec = Fraction(348, 155)
     for t in [1, 2, 3, 4, 5, 6, 8, 10]:
@@ -278,8 +277,6 @@ def main():
             tags.append("> 7/3")
         if lb > tm_rec:
             tags.append("> 39745444/17025863")
-        if lb > prev_4chord:
-            tags.append("> 9005268423/3817609580")
         if lb > Fraction(239, 100):
             tags.append("> 2.39")
         print(f"  t={t:2d}: PoS >= {float(lb):.12f}  {' '.join(tags)}")
